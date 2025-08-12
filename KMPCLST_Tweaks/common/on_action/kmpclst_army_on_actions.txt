@@ -1,0 +1,23 @@
+﻿on_siege_completion = {
+	on_actions = {
+		on_bank_location_siege_complete
+	}
+}
+
+
+on_bank_location_siege_complete = {
+	trigger = {
+		scope:barony = {
+			OR = {
+				global_var:bank1_location ?= this
+				global_var:bank2_location ?= this
+				global_var:bank3_location ?= this
+			}
+		}
+	}
+	effect = {
+		root = {
+			trigger_event = kmpclst_banking.0701
+		}
+	}
+}

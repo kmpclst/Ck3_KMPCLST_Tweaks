@@ -1,0 +1,157 @@
+﻿yearly_global_pulse = {
+	on_actions = {
+		kmpclst_banking
+	}
+}
+
+kmpclst_banking = {
+	effect = {
+		#Banking - yearly investment fund results
+		every_in_global_list = {
+			variable = bank1_Shareholder
+			limit = {
+				has_character_flag = bank1_Director
+			}
+			trigger_event = {
+				id = kmpclst_banking.0402
+			}
+		}
+		every_in_global_list = {
+			variable = bank2_Shareholder
+			limit = {
+				has_character_flag = bank2_Director
+			}
+			trigger_event = {
+				id = kmpclst_banking.0402
+			}
+		}
+		every_in_global_list = {
+			variable = bank3_Shareholder
+			limit = {
+				has_character_flag = bank3_Director
+			}
+			trigger_event = {
+				id = kmpclst_banking.0402
+			}
+		}
+
+		#Bank bookkeeping and dividend payout
+
+		if = {
+			limit = {
+				NOT = {
+					exists = global_var:bank1_BookkeepingYears
+				}
+			}
+			set_global_variable = {
+				name = bank1_BookkeepingYears
+				value = 1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					global_var:bank1_BookkeepingYears < 4
+				}
+				change_global_variable = {
+					name = bank1_BookkeepingYears
+					add = 1
+				}
+			}
+			else = {
+				every_in_global_list = {
+					variable = bank1_Shareholder
+					limit = {
+						has_character_flag = bank1_Director
+					}
+					trigger_event = {
+						id = kmpclst_banking.0201
+						days = 30
+					}
+				}
+				set_global_variable = {
+					name = bank1_BookkeepingYears
+					value = 0
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					exists = global_var:bank2_BookkeepingYears
+				}
+			}
+			set_global_variable = {
+				name = bank2_BookkeepingYears
+				value = 1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					global_var:bank2_BookkeepingYears < 4
+				}
+				change_global_variable = {
+					name = bank2_BookkeepingYears
+					add = 1
+				}
+			}
+			else = {
+				every_in_global_list = {
+					variable = bank2_Shareholder
+					limit = {
+						has_character_flag = bank2_Director
+					}
+					trigger_event = {
+						id = kmpclst_banking.0201
+						days = 30
+					}
+				}
+				set_global_variable = {
+					name = bank2_BookkeepingYears
+					value = 0
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					exists = global_var:bank3_BookkeepingYears
+				}
+			}
+			set_global_variable = {
+				name = bank3_BookkeepingYears
+				value = 1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					global_var:bank3_BookkeepingYears < 4
+				}
+				change_global_variable = {
+					name = bank3_BookkeepingYears
+					add = 1
+				}
+			}
+			else = {
+				every_in_global_list = {
+					variable = bank3_Shareholder
+					limit = {
+						has_character_flag = bank3_Director
+					}
+					trigger_event = {
+						id = kmpclst_banking.0201
+						days = 30
+					}
+				}
+				set_global_variable = {
+					name = bank3_BookkeepingYears
+					value = 0
+				}
+			}
+		}
+	}
+}

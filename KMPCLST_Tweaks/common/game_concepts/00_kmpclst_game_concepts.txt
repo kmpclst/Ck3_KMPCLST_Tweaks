@@ -1,0 +1,35 @@
+﻿#Banking
+kmpclst_bank = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	alias = { kmpclst_banking kmpclst_banks }
+}
+kmpclst_bank_director = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_directors }
+}
+kmpclst_bank_profits = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_profit }
+}
+kmpclst_bank_expenses = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_expense }
+}
+kmpclst_bank_interest_rate = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_interest_rate_l kmpclst_bank_interest_rates kmpclst_bank_interest_rates_l }
+}
+kmpclst_bank_risk_level = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_risk_level_l kmpclst_bank_risk_levels kmpclst_bank_risk_levels_l }
+}
+kmpclst_bank_dividend_level = {
+	texture = "gfx/interface/icons/message_feed/money.dds"
+	parent = kmpclst_bank
+	alias = { kmpclst_bank_dividends kmpclst_bank_dividend_level_l }
+}

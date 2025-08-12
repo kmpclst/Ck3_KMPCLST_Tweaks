@@ -1,0 +1,8 @@
+﻿ai_bank_founder = {
+	physical = no
+	shown_in_ruler_designer = no
+	shown_in_encyclopedia = no
+	name = trait_hidden
+	desc = trait_hidden_desc
+	icon = scholar.dds
+}

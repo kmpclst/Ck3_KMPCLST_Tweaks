@@ -1,0 +1,3 @@
+﻿kmpclst_bank_interactions = {
+	display = toast
+}

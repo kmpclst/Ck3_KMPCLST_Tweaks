@@ -1,0 +1,168 @@
+﻿manage_realm_affairs_decision = {
+	ai_check_interval = 0
+
+	desc = manage_realm_affairs_decision_desc
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+	}
+
+	widget = { # Don't use is_shown here, as it messes with the potential scopes of the options menu
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_REALM_AFFAIRS_DECISION_NEXT_STEP_BUTTON"
+
+		item = { # Banks
+			value = choose_banks
+			localization = choose_banks
+			icon = "gfx/interface/icons/message_feed/tax_collector.dds"
+		}
+	}
+
+	effect = {
+		custom_tooltip = manage_realm_affairs_decision_effect
+		if = {
+			limit = { scope:choose_banks = yes }
+			trigger_event = kmpclst_banking.0605
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+manage_bank_decision = {
+	ai_check_interval = 0
+
+	decision_group_type = banking
+
+	desc = manage_bank_decision_desc
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+
+	is_shown = {
+		is_ai = no
+		OR = {
+			AND = {
+				has_variable = bank1_Shares
+				var:bank1_Shares > 0
+				has_character_flag = bank1_Director
+			}
+			AND = {
+				has_variable = bank2_Shares
+				var:bank2_Shares > 0
+				has_character_flag = bank2_Director
+			}
+			AND = {
+				has_variable = bank3_Shares
+				var:bank3_Shares > 0
+				has_character_flag = bank3_Director
+			}
+		}
+		is_incapable = no
+		is_adult = yes
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_BANK_DECISION_NEXT_STEP_BUTTON"
+
+		item = { # Set risk level
+			value = set_risk_level
+			localization = set_risk_level_name
+			#icon = "gfx/interface/icons/message_feed/steward_job.dds"
+		}
+		item = { # Set dividend level
+			value = set_dividend_level
+			localization = set_dividend_level_name
+			#icon = "gfx/interface/icons/message_feed/war.dds"
+		}
+		item = { # Set interest level
+			value = set_interest_level
+			localization = set_interest_level_name
+			#icon = "gfx/interface/icons/icon_draconic_temperament.dds"
+		}
+		item = { # Delegate defaulter handling
+			value = delegate_defaulter_handling
+			is_shown = {
+				NOT = { has_character_flag = no_default_handling }
+			}
+			localization = delegate_defaulter_handling_name
+			#icon = "gfx/interface/icons/icon_draconic_dread.dds"
+		}
+		item = { # Handle defaulters again
+			value = handle_defaulters_again
+			is_shown = {
+				has_character_flag = no_default_handling
+			}
+			localization = handle_defaulters_again_name
+			#icon = "gfx/interface/icons/message_feed/dynasty.dds"
+		}
+		item = { # Investments forbidden
+			value = investments_forbidden
+			is_shown = {
+				NOT = { has_character_flag = investments_forbidden }
+			}
+			localization = investments_forbidden_name
+			#icon = "gfx/interface/icons/message_feed/tax_collector.dds"
+		}
+		item = { # Investments allowed
+			value = investments_allowed
+			is_shown = {
+				has_character_flag = investments_forbidden
+			}
+			localization = investments_allowed_name
+			#icon = "gfx/interface/icons/message_feed/tax_collector.dds"
+		}
+	}
+
+	effect = {
+		custom_tooltip = manage_bank_decision_tooltip
+		if = {
+			limit = { scope:set_risk_level = yes }
+			trigger_event = kmpclst_banking.0206
+		}
+		else_if = {
+			limit = { scope:set_dividend_level = yes }
+			trigger_event = kmpclst_banking.0207
+		}
+		else_if = {
+			limit = { scope:set_interest_level = yes }
+			trigger_event = kmpclst_banking.0208
+		}
+		else_if = {
+			limit = { scope:delegate_defaulter_handling = yes }
+			add_character_flag = no_default_handling
+		}
+		else_if = {
+			limit = { scope:handle_defaulters_again = yes }
+			remove_character_flag = no_default_handling
+		}
+		else_if = {
+			limit = { scope:investments_forbidden = yes }
+			add_character_flag = investments_forbidden
+		}
+		else_if = {
+			limit = { scope:investments_allowed = yes }
+			remove_character_flag = investments_forbidden
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

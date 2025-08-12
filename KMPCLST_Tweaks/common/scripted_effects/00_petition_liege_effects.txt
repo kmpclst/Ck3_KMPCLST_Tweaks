@@ -1,0 +1,140 @@
+﻿### Debt
+# Pay inverse of gold to petitioner
+petition_liege_0101_pay_debt_effect = {
+	scope:petition_liege = {
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+			profligate = minor_stress_impact_loss
+			improvident = minor_stress_impact_loss
+		}
+		#kmpclst Modified: Use banking system loan instead of just debt
+		#pay_short_term_gold = {
+	 	#	target = scope:petition_vassal
+	 	#	gold = petitioner_debt_positivization_value
+	 	#}
+		remove_short_term_gold = scope:petition_vassal.var:total_repayment
+	}
+	#kmpclst Added: Repay loan
+	if = {
+		limit = {
+			scope:petition_vassal = { has_character_flag = bank1_debtor }
+		}
+		change_global_variable = {
+			name = bank1_FreeCapital
+			add = scope:petition_vassal.var:total_repayment
+		}	
+		change_global_variable = {
+			name = bank1_LoanedCapital
+			subtract = scope:petition_vassal.var:loaned_amount
+		}
+		change_global_variable = {
+			name = bank1_BankValue
+			add = scope:petition_vassal.var:payable_interest
+		}
+		change_global_variable = {
+			name = bank1_Earnings
+			add = scope:petition_vassal.var:payable_interest
+		}
+	}
+	else_if = {
+		limit = {
+			scope:petition_vassal = { has_character_flag = bank2_debtor }
+		}
+		change_global_variable = {
+			name = bank2_FreeCapital
+			add = scope:petition_vassal.var:total_repayment
+		}	
+		change_global_variable = {
+			name = bank2_LoanedCapital
+			subtract = scope:petition_vassal.var:loaned_amount
+		}
+		change_global_variable = {
+			name = bank2_BankValue
+			add = scope:petition_vassal.var:payable_interest
+		}
+		change_global_variable = {
+			name = bank2_Earnings
+			add = scope:petition_vassal.var:payable_interest
+		}
+	}
+	else_if = {
+		limit = {
+			scope:petition_vassal = { has_character_flag = bank3_debtor }
+		}
+		change_global_variable = {
+			name = bank3_FreeCapital
+			add = scope:petition_vassal.var:total_repayment
+		}	
+		change_global_variable = {
+			name = bank3_LoanedCapital
+			subtract = scope:petition_vassal.var:loaned_amount
+		}
+		change_global_variable = {
+			name = bank3_BankValue
+			add = scope:petition_vassal.var:payable_interest
+		}
+		change_global_variable = {
+			name = bank3_Earnings
+			add = scope:petition_vassal.var:payable_interest
+		}
+	}
+	
+	scope:petition_vassal = {
+		remove_list_global_variable = {
+			name = IB_Important_Debtors
+			target = this
+		}
+		remove_list_global_variable = {
+			name = bank1_Important_Debtors
+			target = this
+		}
+		remove_list_global_variable = {
+			name = bank2_Important_Debtors
+			target = this
+		}
+		remove_list_global_variable = {
+			name = bank3_Important_Debtors
+			target = this
+		}
+		set_variable = {
+			name = total_repayment
+			value = 0
+		}
+		set_variable = {
+			name = half_repayment
+			value = 0
+		}		
+		set_variable = {
+			name = payable_interest
+			value = 0
+		}
+		set_variable = {
+			name = loaned_amount
+			value = 0
+		}	
+		set_variable = {
+			name = loan_interest_rate
+			value = 0
+		}
+		set_variable = {
+			name = loan_term
+			value = 0
+		}		
+
+		random_owned_story = {
+			limit = {
+				story_type = story_kmpclst_loan
+			}
+			end_story = yes
+		}
+
+		remove_character_flag = has_a_loan_flag
+		remove_character_flag = kmpclst_loan_high_long
+		remove_character_flag = kmpclst_loan_high_short
+		remove_character_flag = kmpclst_loan_low_long
+		remove_character_flag = kmpclst_loan_low_short
+		remove_character_flag = bank1_debtor
+		remove_character_flag = bank2_debtor
+		remove_character_flag = bank3_debtor
+	}
+}

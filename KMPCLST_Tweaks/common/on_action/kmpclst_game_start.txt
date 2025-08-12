@@ -1,0 +1,19 @@
+﻿# Called from code after history generation
+# Empty scope
+on_game_start = {
+	on_actions = {
+		kmpclst_on_game_start
+	}
+}
+
+kmpclst_on_game_start = {
+	effect = {
+		##kmpclst IS LOADED## - FOR OTHER MODS TO HOOK WITH
+		set_global_variable = {
+			name = KMPCLST_is_loaded
+			value = yes
+		}
+		#Banking Initialization
+		kmpclst_init_banking_system = yes
+	}
+}

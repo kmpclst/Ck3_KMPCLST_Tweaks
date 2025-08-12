@@ -1,0 +1,13 @@
+﻿on_death = {
+	effect = {
+		play_music_cue = "mx_cue_death"
+
+		add_character_flag = { flag = about_to_die_but_not_dead_yet_flag } # Used in perk calc
+		
+		#kmpclst Added, banking stuff
+		loan_inheritance = yes
+		share_inheritance = yes
+		bank_director_election = yes
+		vassal_loan_inheritance = yes
+	}
+}

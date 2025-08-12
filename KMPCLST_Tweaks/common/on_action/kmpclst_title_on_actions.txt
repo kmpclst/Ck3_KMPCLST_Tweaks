@@ -1,0 +1,6 @@
+﻿on_title_lost = {
+	effect = {
+		#Banking
+		dissolve_conquered_bank = yes
+	}
+}
